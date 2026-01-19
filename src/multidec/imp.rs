@@ -1,5 +1,4 @@
 use gst::glib;
-use gst::prelude::*;
 use gst::subclass::prelude::*;
 use std::sync::LazyLock;
 
@@ -30,4 +29,41 @@ impl ElementImpl for Multidec {
 
         Some(&*ELEMENT_METADATA)
     }
+
+    fn pad_templates() -> &'static [gst::PadTemplate] {
+        static PAD_TEMPLATES: LazyLock<Vec<gst::PadTemplate>> = LazyLock::new(|| {
+            let caps = gst::Caps::new_any();
+            let src_pad_template = gst::PadTemplate::new(
+                "src",
+                gst::PadDirection::Src,
+                gst::PadPresence::Always,
+                &caps,
+            )
+            .unwrap();
+
+            let caps = gst::Caps::builder_from_static(glib::gstr!(
+                "application/x-zstd; application/x-gzip; application/x-bzip"
+            ))
+            .build();
+            let sink_pad_template = gst::PadTemplate::new(
+                "sink",
+                gst::PadDirection::Sink,
+                gst::PadPresence::Always,
+                &caps,
+            )
+            .unwrap();
+
+            vec![src_pad_template, sink_pad_template]
+        });
+
+        PAD_TEMPLATES.as_ref()
+    }
 }
+
+static CAT: LazyLock<gst::DebugCategory> = LazyLock::new(|| {
+    gst::DebugCategory::new(
+        "rsmultidec",
+        gst::DebugColorFlags::empty(),
+        Some("Rust multi decompressor"),
+    )
+});
