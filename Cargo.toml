@@ -1,0 +1,16 @@
+[package]
+name = "gst-multidec"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+gst = { package = "gstreamer", version = "0.24.4" }
+gst-base = { package = "gstreamer-base", version = "0.24.4" }
+
+[lib]
+name = "gstrstutorial"
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[build-dependencies]
+gst-plugin-version-helper = "0.8.3"
