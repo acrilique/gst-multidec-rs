@@ -2,15 +2,26 @@
 name = "gst-multidec"
 version = "0.1.0"
 edition = "2024"
+description = "Universal decompressor plugin for GStreamer"
+repository = "https://github.com/acrilique/gst-multidec-rs"
 
 [dependencies]
+bzip2 = "0.6.1"
+flate2 = { version = "1.1.8", features = ["zlib-rs"] }
 gst = { package = "gstreamer", version = "0.24.4" }
 gst-base = { package = "gstreamer-base", version = "0.24.4" }
+zstd = "0.13.3"
 
 [lib]
-name = "gstrstutorial"
+name = "rsmultidec"
 crate-type = ["cdylib"]
 path = "src/lib.rs"
 
 [build-dependencies]
 gst-plugin-version-helper = "0.8.3"
+
+[dev-dependencies]
+bzip2 = "0.6.1"
+flate2 = "1.1.8"
+tempfile = "3"
+zstd = "0.13.3"
